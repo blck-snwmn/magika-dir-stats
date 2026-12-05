@@ -2,5 +2,13 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>blck-snwmn/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "magika 1.1.0 requires ort =2.0.0-rc.12, so ort cannot move on its own. Remove this rule when moving to magika 2.0 stable.",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["ort"],
+      "enabled": false
+    }
   ]
 }
