@@ -9,6 +9,16 @@
       "matchManagers": ["cargo"],
       "matchPackageNames": ["ort"],
       "enabled": false
+    },
+    {
+      "description": "Remind to drop ort when magika moves to a new major (2.x uses tract instead of ort).",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["magika"],
+      "matchUpdateTypes": ["major"],
+      "prBodyNotes": [
+        "⚠️ magika 2.x に上げるときは、Cargo.toml の ort の直接依存と、renovate.json の ort を止めるルールを一緒に外してください。",
+        "When moving to magika 2.x, also remove the direct ort dependency from Cargo.toml and the renovate.json rule that disables ort."
+      ]
     }
   ]
 }
