@@ -6,25 +6,29 @@
   "packageRules": [
     {
       "description": "magika 1.1.0 requires ort =2.0.0-rc.12, so ort cannot move on its own. Remove this rule when moving to magika 2.0 stable.",
-      "matchManagers": ["cargo"],
-      "matchPackageNames": ["ort"],
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchPackageNames": [
+        "ort"
+      ],
       "enabled": false
     },
     {
       "description": "Remind to drop ort when magika moves to a new major (2.x uses tract instead of ort).",
-      "matchManagers": ["cargo"],
-      "matchPackageNames": ["magika"],
-      "matchUpdateTypes": ["major"],
+      "matchManagers": [
+        "cargo"
+      ],
+      "matchPackageNames": [
+        "magika"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "prBodyNotes": [
         "⚠️ magika 2.x に上げるときは、Cargo.toml の ort の直接依存と、renovate.json の ort を止めるルールを一緒に外してください。",
         "When moving to magika 2.x, also remove the direct ort dependency from Cargo.toml and the renovate.json rule that disables ort."
       ]
-    },
-    {
-      "description": "Lock file maintenance is for uv.lock only: uv waits 7 days via exclude-newer, Cargo has no such wait set here yet.",
-      "matchManagers": ["cargo"],
-      "matchUpdateTypes": ["lockFileMaintenance"],
-      "enabled": false
     }
   ],
   "lockFileMaintenance": {
