@@ -29,6 +29,16 @@
         "⚠️ magika 2.x に上げるときは、Cargo.toml の ort の直接依存と、renovate.json の ort を止めるルールを一緒に外してください。",
         "When moving to magika 2.x, also remove the direct ort dependency from Cargo.toml and the renovate.json rule that disables ort."
       ]
+    },
+    {
+      "description": "Hold Python (python/.python-version) below 3.15: onnxruntime (used by magika) has no cp315 wheel yet, so uv sync fails on 3.15. Remove this rule once onnxruntime publishes cp315 wheels.",
+      "matchManagers": [
+        "pyenv"
+      ],
+      "matchPackageNames": [
+        "python"
+      ],
+      "allowedVersions": "<3.15"
     }
   ],
   "lockFileMaintenance": {
