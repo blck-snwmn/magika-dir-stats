@@ -1,5 +1,7 @@
 # Cargo ignores crate versions published less than 7 days ago when it
 # resolves new versions (cargo update, lock file maintenance).
 # Versions already in Cargo.lock are kept. Needs Cargo 1.100 or later.
+# Kept at the repo root so it applies whether cargo runs from the root
+# (as Renovate does) or from rust/ (as CI does).
 [registry]
 global-min-publish-age = "7 days"
