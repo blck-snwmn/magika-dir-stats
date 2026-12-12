@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'rust/**'
+      - '.cargo/**'
       - '.github/workflows/rust-ci.yml'
 
 
