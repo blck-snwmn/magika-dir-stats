@@ -139,3 +139,67 @@ fn display_results(file_type_sizes: &HashMap<String, u64>) {
     println!("{}", separator);
     println!();
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::fs;
+    use std::path::PathBuf;
+
+    /// Temporary directory that is removed when the test ends.
+    struct TempDir(PathBuf);
+
+    impl TempDir {
+        fn new(name: &str) -> Self {
+            let path = env::temp_dir().join(format!("{}-{}", name, process::id()));
+            let _ = fs::remove_dir_all(&path);
+            fs::create_dir_all(&path).unwrap();
+            Self(path)
+        }
+    }
+
+    impl Drop for TempDir {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+
+    fn write_file(path: &Path, size: usize) {
+        fs::write(path, "a".repeat(size)).unwrap();
+    }
+
+    #[test]
+    fn scan_directory_sums_nested_files_and_skips_symlinks() {
+        let dir = TempDir::new("magika-dir-stats-scan");
+        let root = &dir.0;
+        let nested = root.join("nested");
+        let deeper = nested.join("deeper");
+        fs::create_dir_all(&deeper).unwrap();
+
+        write_file(&root.join("top.txt"), 100);
+        write_file(&nested.join("middle.txt"), 200);
+        write_file(&deeper.join("bottom.txt"), 300);
+
+        // Neither link may be counted: one points to a file, the other to a
+        // directory that would be scanned twice if links were followed.
+        #[cfg(unix)]
+        {
+            std::os::unix::fs::symlink(root.join("top.txt"), root.join("link.txt")).unwrap();
+            std::os::unix::fs::symlink(&nested, root.join("link-dir")).unwrap();
+        }
+
+        let sizes = scan_directory(root).unwrap();
+
+        assert!(!sizes.is_empty());
+        assert_eq!(sizes.values().sum::<u64>(), 600);
+    }
+
+    #[test]
+    fn scan_directory_returns_nothing_for_an_empty_directory() {
+        let dir = TempDir::new("magika-dir-stats-empty");
+
+        let sizes = scan_directory(&dir.0).unwrap();
+
+        assert!(sizes.is_empty());
+    }
+}
